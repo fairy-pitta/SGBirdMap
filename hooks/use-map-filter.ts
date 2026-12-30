@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useRef } from "react"
+import { formatDate } from "@/lib/utils"
 import type { BirdObservation } from "@/types/birds"
 import type { FilterResult } from "@/types/app-types"
 
@@ -32,13 +33,15 @@ export function useMapFilter() {
     const speciesOK  = (o: BirdObservation) =>
       !selectedSpecies || o.speciesCode === selectedSpecies
 
-    const inDateRange = (o: BirdObservation) => {
-      const d = new Date(o.obsDt)
-      return d >= startDate && d <= endDate
-    }
+    // obsDt は時刻を含まないため、選択した暦日と YYYY-MM-DD のまま比較する
+    const start = formatDate(startDate)
+    const end = formatDate(endDate)
+    const current = formatDate(currentViewDate)
 
-    const onCurrentDate = (o: BirdObservation) =>
-      new Date(o.obsDt).toDateString() === currentViewDate.toDateString()
+    const inDateRange = (o: BirdObservation) =>
+      o.obsDt >= start && o.obsDt <= end
+
+    const onCurrentDate = (o: BirdObservation) => o.obsDt === current
 
     const inTime = (o: BirdObservation) => {
       if (!o.obsTime) return true

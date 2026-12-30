@@ -16,6 +16,7 @@ import { useBirdData } from "@/hooks/use-bird-data"
 
 import { ANIMATION_SPEED, SLIDER_INCREMENT } from "@/constants/map-constants"
 import { getCachedPreferences } from "@/lib/cache"
+import { formatDate } from "@/lib/utils"
 import Image from "next/image"
 
 const MapComponent = dynamic(() => import("@/components/map"), {
@@ -132,8 +133,8 @@ export default function Home() {
         if (selectedSpecies) {
           await refreshData(
             selectedSpecies,
-            startDate.toISOString().split("T")[0],
-            endDate.toISOString().split("T")[0],
+            formatDate(startDate),
+            formatDate(endDate),
           )
         }
       }}
