@@ -1,13 +1,14 @@
 import { type ClassValue, clsx } from "clsx"
+import { format } from "date-fns"
 import { twMerge } from "tailwind-merge"
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-// Convert date to YYYY-MM-DD format
+// Keep the calendar day selected in the local date picker.
 export function formatDate(date: Date): string {
-  return date.toISOString().split("T")[0]
+  return format(date, "yyyy-MM-dd")
 }
 
 // Convert time value (0-100) to time string (HH:MM)
